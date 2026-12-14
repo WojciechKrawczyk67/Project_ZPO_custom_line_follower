@@ -1,4 +1,4 @@
-#include "../include/robot_core/PidController.hpp"
+#include "robot_core/PidController.hpp"
 #include <algorithm>
 #include <cmath>
 #include <stdexcept>
@@ -12,7 +12,7 @@ PidController::PidController(const PidConfig& config){
       config.kd >= 0.0 &&
       config.ki >= 0.0 &&
       config.kp >= 0.0 &&
-      config.min_output >= config.max_output){
+      config.min_output < config.max_output){
     config_ = config;
   } else{
     throw std::invalid_argument("Któryś z argumentów w config jest niepoprawny");
@@ -20,7 +20,7 @@ PidController::PidController(const PidConfig& config){
 }
 
 double PidController::compute(double error, double dt){
-  if(dt <= 0.0 || !std::isfinite(dt) || ~std::isfinite(error)){
+  if(dt <= 0.0 || !std::isfinite(dt) || !std::isfinite(error)){
     return 0.0;
   } else{
     double p = config_.kp * error;
