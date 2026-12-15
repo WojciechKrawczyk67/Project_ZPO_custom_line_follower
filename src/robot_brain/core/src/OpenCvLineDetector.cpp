@@ -1,5 +1,4 @@
 #include "robot_core/OpenCvLineDetector.hpp"
-#include "../include/robot_core/OpenCvLineDetector.hpp"
 #include <algorithm>
 #include <cmath>
 #include <stdexcept>
@@ -48,9 +47,9 @@ LineObservation OpenCvLineDetector::detect(const cv::Mat& frame){
   }
 
   double c_x = m.m10/m.m00;
-  double center_x = frame.cols/2;
+  double center_x = frame.cols/2.0;
 
-  double error = std::clamp(center_x - c_x/ center_x, -1.0, 0.0);
+  double error = std::clamp((center_x - c_x)/ center_x, -1.0, 1.0);
   
   return {true, error};
 }

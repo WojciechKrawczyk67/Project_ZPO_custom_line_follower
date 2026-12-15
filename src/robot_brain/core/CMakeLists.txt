@@ -25,7 +25,9 @@ if(BUILD_TESTING)
 
     add_executable(test_robot_core
         tests/test_pid.cpp
+        tests/test_detector.cpp
     )
+
     target_link_libraries(test_robot_core PRIVATE
         robot_core
         GTest::gtest

@@ -1,6 +1,5 @@
 #pragma once
 #include "robot_core/ILineDetector.hpp"
-#include "ILineDetector.hpp"
 namespace robot_core {
 
 struct DetectorConfig{

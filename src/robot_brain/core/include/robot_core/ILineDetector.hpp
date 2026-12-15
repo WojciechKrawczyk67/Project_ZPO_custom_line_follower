@@ -1,6 +1,5 @@
 #pragma once
 #include <opencv2/core.hpp>
-#include "Types.hpp"
 #include "robot_core/Types.hpp"
 
 namespace robot_core {
