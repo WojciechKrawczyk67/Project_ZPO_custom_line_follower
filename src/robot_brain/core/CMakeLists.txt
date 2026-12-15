@@ -9,7 +9,9 @@ add_library(robot_core STATIC
     src/PidController.cpp
     src/OpenCvLineDetector.cpp
     src/LineFollowerBrain.cpp
+    src/RobotCore.cpp
 )
+
 
 
 target_compile_features(robot_core PUBLIC cxx_std_17)
