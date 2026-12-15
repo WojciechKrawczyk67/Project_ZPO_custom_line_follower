@@ -7,7 +7,6 @@
 #include <opencv2/imgproc.hpp>
 
 #include "robot_core/OpenCvLineDetector.hpp"
-#include "../include/robot_core/OpenCvLineDetector.hpp"
 
 namespace robot_core {
 namespace {

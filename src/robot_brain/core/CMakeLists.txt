@@ -1,12 +1,16 @@
 cmake_minimum_required(VERSION 3.16)
 project(robot_core LANGUAGES CXX)
+set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
+
 
 find_package(OpenCV REQUIRED)
 
 add_library(robot_core STATIC
     src/PidController.cpp
     src/OpenCvLineDetector.cpp
+    src/LineFollowerBrain.cpp
 )
+
 
 target_compile_features(robot_core PUBLIC cxx_std_17)
 target_compile_options(robot_core PRIVATE -Wall -Wextra -Wpedantic)
