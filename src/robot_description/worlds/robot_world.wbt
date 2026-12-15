@@ -2,7 +2,6 @@
 EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/objects/backgrounds/protos/TexturedBackground.proto"
 EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/objects/backgrounds/protos/TexturedBackgroundLight.proto"
 EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/objects/floors/protos/Floor.proto"
-EXTERNPROTO "Robot_line_follower.proto"
 
 WorldInfo {
   basicTimeStep 10
@@ -85,9 +84,4 @@ Solid {
   physics Physics {
     density 0.1
   }
-}
-Robot_line_follower {
-  translation 0 0 0.205
-  name "robot"
-  controller "<extern>"
 }

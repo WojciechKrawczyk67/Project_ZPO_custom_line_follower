@@ -5,11 +5,21 @@
   <xacro:include filename="$(find robot_description)/urdf/wheels.xacro"/>
   <xacro:include filename="$(find robot_description)/urdf/robot.ros2_control.xacro"/>
 
+  <xacro:arg name="include_base_footprint" default="true"/>
+
   <material name="rover_white">
     <color rgba="0.9 0.9 0.9 1.0"/>
   </material>
-  <link name="base_footprint">
-  </link>
+
+  <xacro:if value="$(arg include_base_footprint)">
+    <link name="base_footprint"/>
+
+    <joint name="base_joint" type="fixed">
+      <parent link="base_footprint"/>
+      <child link="base_link"/>
+      <origin xyz="0 0 0.2" rpy="0 0 0"/>
+    </joint>
+  </xacro:if>
 
   <link name="base_link">
     <visual>
@@ -31,15 +41,6 @@
       <inertia ixx="0.059" ixy="0" ixz="0" iyy="0.034" iyz="0" izz="0.09"/>
     </inertial>
   </link>
-
-
-  <joint name="base_joint" type="fixed">
-    <parent link="base_footprint"/>
-    <child link="base_link"/>
-    <origin xyz="0 0 0.2" rpy="0 0 0"/>
-  </joint>
-
-  
 
   <link name="back_link">
     <visual>

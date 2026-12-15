@@ -24,6 +24,7 @@
   <exec_depend>gz_ros2_control</exec_depend>
   <exec_depend>webots_ros2_driver</exec_depend>
   <exec_depend>webots_ros2_control</exec_depend>
+  <exec_depend>webots_ros2_importer</exec_depend>
 
   <exec_depend>ackermann_steering_controller</exec_depend>
 

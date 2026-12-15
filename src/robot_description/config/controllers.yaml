@@ -8,8 +8,13 @@ controller_manager:
     ackermann_controller:
       type: ackermann_steering_controller/AckermannSteeringController
 
+joint_state_broadcaster:
+  ros__parameters:
+    type: joint_state_broadcaster/JointStateBroadcaster
+
 ackermann_controller:
   ros__parameters:
+    type: ackermann_steering_controller/AckermannSteeringController
     reference_timeout: 2.0
     open_loop: false
     position_feedback: false
