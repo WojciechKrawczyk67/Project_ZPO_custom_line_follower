@@ -14,74 +14,649 @@ WorldInfo {
   ]
 }
 Viewpoint {
-  orientation -0.2 0.9 0.1 1.1
-  position 1.9 1.6 1.7
+  orientation -0.3404 0.3404 0.8765 1.7023
+  position -0.5 -5.8 8.6
 }
-TexturedBackground {}
-TexturedBackgroundLight {}
+TexturedBackground {
+  texture "mountains"
+}
+TexturedBackgroundLight {
+  texture "mountains"
+  luminosity 1.2
+  castShadows FALSE
+}
 Floor {
-  size 10 10
-}
-Solid {
-  translation 3 0.5 0
-  name "obstacle_1"
-  children [
-    Shape {
-      appearance PBRAppearance {
-        baseColor 0.8 0.2 0.2
-      }
-      geometry Box {
-        size 0.5 1 1
-      }
+  translation -0.5 3.9 0
+  size 14 14
+  tileSize 14 14
+  appearance PBRAppearance {
+    baseColorMap ImageTexture {
+      url [
+        "textures/track.png"
+      ]
     }
-  ]
-  boundingObject Box {
-    size 0.5 1 1
-  }
-  physics Physics {
-    density 0.1
+    roughness 1
+    metalness 0
   }
 }
 
+# Start / Finish Gantry Arch over (0, 0)
 Solid {
-  translation -2 0.5 1
-  name "obstacle_2"
+  translation 0.0 0.0 0.0
+  name "start_gantry"
   children [
-    Shape {
-      appearance PBRAppearance {
-        baseColor 0.2 0.8 0.2
-      }
-      geometry Box {
-        size 1 1 1
-      }
+    # Right pillar
+    Pose {
+      translation 0.0 -0.95 0.58
+      children [
+        Shape {
+          appearance DEF GANTRY_DARK PBRAppearance {
+            baseColor 0.16 0.18 0.22
+            roughness 0.5
+            metalness 0.4
+          }
+          geometry Cylinder {
+            height 1.16
+            radius 0.045
+          }
+        }
+      ]
+    }
+    # Left pillar
+    Pose {
+      translation 0.0 0.95 0.58
+      children [
+        Shape {
+          appearance USE GANTRY_DARK
+          geometry Cylinder {
+            height 1.16
+            radius 0.045
+          }
+        }
+      ]
+    }
+    # Top crossbeam
+    Pose {
+      translation 0.0 0.0 1.15
+      children [
+        Shape {
+          appearance USE GANTRY_DARK
+          geometry Box {
+            size 0.12 2.04 0.10
+          }
+        }
+      ]
+    }
+    # Red racing accent banner
+    Pose {
+      translation -0.065 0.0 1.15
+      children [
+        Shape {
+          appearance PBRAppearance {
+            baseColor 0.88 0.12 0.15
+            roughness 0.4
+            metalness 0.1
+          }
+          geometry Box {
+            size 0.02 1.72 0.16
+          }
+        }
+      ]
+    }
+    # F1 Start Lights Bar (5 glowing green lights)
+    Pose {
+      translation -0.075 -0.32 1.15
+      children [
+        Shape {
+          appearance DEF START_GREEN_LIGHT PBRAppearance {
+            baseColor 0.1 0.95 0.3
+            emissiveColor 0.1 0.95 0.3
+            roughness 0.2
+            metalness 0.0
+          }
+          geometry Sphere {
+            radius 0.042
+          }
+        }
+      ]
+    }
+    Pose {
+      translation -0.075 -0.16 1.15
+      children [
+        Shape {
+          appearance USE START_GREEN_LIGHT
+          geometry Sphere {
+            radius 0.042
+          }
+        }
+      ]
+    }
+    Pose {
+      translation -0.075 0.0 1.15
+      children [
+        Shape {
+          appearance USE START_GREEN_LIGHT
+          geometry Sphere {
+            radius 0.042
+          }
+        }
+      ]
+    }
+    Pose {
+      translation -0.075 0.16 1.15
+      children [
+        Shape {
+          appearance USE START_GREEN_LIGHT
+          geometry Sphere {
+            radius 0.042
+          }
+        }
+      ]
+    }
+    Pose {
+      translation -0.075 0.32 1.15
+      children [
+        Shape {
+          appearance USE START_GREEN_LIGHT
+          geometry Sphere {
+            radius 0.042
+          }
+        }
+      ]
     }
   ]
-  boundingObject Box {
-    size 1 1 1
-  }
-  physics Physics {
-    density 0.1
-  }
+}
+
+# Main Grandstand along Start/Finish Straight
+Solid {
+  translation -0.20 -1.75 0.0
+  name "main_grandstand"
+  children [
+    # Concrete base deck
+    Pose {
+      translation 0.0 0.0 0.08
+      children [
+        Shape {
+          appearance DEF STAND_CONCRETE PBRAppearance {
+            baseColor 0.72 0.74 0.77
+            roughness 0.9
+            metalness 0.0
+          }
+          geometry Box {
+            size 2.8 0.95 0.16
+          }
+        }
+      ]
+    }
+    # Tier 1 - Coral Red
+    Pose {
+      translation 0.0 0.24 0.23
+      children [
+        Shape {
+          appearance PBRAppearance {
+            baseColor 0.90 0.22 0.22
+            roughness 0.6
+            metalness 0.0
+          }
+          geometry Box {
+            size 2.65 0.24 0.14
+          }
+        }
+      ]
+    }
+    # Tier 2 - Sunny Yellow
+    Pose {
+      translation 0.0 0.0 0.38
+      children [
+        Shape {
+          appearance PBRAppearance {
+            baseColor 0.96 0.76 0.15
+            roughness 0.6
+            metalness 0.0
+          }
+          geometry Box {
+            size 2.65 0.24 0.20
+          }
+        }
+      ]
+    }
+    # Tier 3 - Racing Blue
+    Pose {
+      translation 0.0 -0.24 0.54
+      children [
+        Shape {
+          appearance PBRAppearance {
+            baseColor 0.16 0.48 0.88
+            roughness 0.6
+            metalness 0.0
+          }
+          geometry Box {
+            size 2.65 0.24 0.24
+          }
+        }
+      ]
+    }
+    # Back wall
+    Pose {
+      translation 0.0 -0.43 0.62
+      children [
+        Shape {
+          appearance USE STAND_CONCRETE
+          geometry Box {
+            size 2.75 0.08 1.10
+          }
+        }
+      ]
+    }
+    # Stadium roof canopy
+    Pose {
+      translation 0.0 -0.06 1.22
+      rotation 1 0 0 -0.14
+      children [
+        Shape {
+          appearance PBRAppearance {
+            baseColor 0.95 0.96 0.98
+            roughness 0.4
+            metalness 0.1
+          }
+          geometry Box {
+            size 2.85 1.05 0.07
+          }
+        }
+      ]
+    }
+  ]
+}
+
+# Race Control Tower in the Central Infield
+Solid {
+  translation -0.35 3.20 0.0
+  name "control_tower"
+  children [
+    # Plinth
+    Pose {
+      translation 0.0 0.0 0.07
+      children [
+        Shape {
+          appearance DEF TOWER_WHITE PBRAppearance {
+            baseColor 0.94 0.95 0.97
+            roughness 0.5
+            metalness 0.1
+          }
+          geometry Cylinder {
+            height 0.14
+            radius 0.44
+          }
+        }
+      ]
+    }
+    # Shaft
+    Pose {
+      translation 0.0 0.0 0.85
+      children [
+        Shape {
+          appearance USE TOWER_WHITE
+          geometry Cylinder {
+            height 1.45
+            radius 0.24
+          }
+        }
+      ]
+    }
+    # Observation deck glass ring
+    Pose {
+      translation 0.0 0.0 1.72
+      children [
+        Shape {
+          appearance PBRAppearance {
+            baseColor 0.22 0.66 0.92
+            roughness 0.2
+            metalness 0.3
+          }
+          geometry Cylinder {
+            height 0.34
+            radius 0.48
+          }
+        }
+      ]
+    }
+    # Roof disc
+    Pose {
+      translation 0.0 0.0 1.94
+      children [
+        Shape {
+          appearance USE TOWER_WHITE
+          geometry Cylinder {
+            height 0.10
+            radius 0.55
+          }
+        }
+      ]
+    }
+    # Radio spire
+    Pose {
+      translation 0.0 0.0 2.24
+      children [
+        Shape {
+          appearance DEF SPIRE_METAL PBRAppearance {
+            baseColor 0.65 0.68 0.72
+            roughness 0.3
+            metalness 0.7
+          }
+          geometry Cylinder {
+            height 0.50
+            radius 0.025
+          }
+        }
+      ]
+    }
+    # Beacon light
+    Pose {
+      translation 0.0 0.0 2.51
+      children [
+        Shape {
+          appearance PBRAppearance {
+            baseColor 1.0 0.2 0.15
+            emissiveColor 1.0 0.2 0.15
+            roughness 0.2
+            metalness 0.0
+          }
+          geometry Sphere {
+            radius 0.055
+          }
+        }
+      ]
+    }
+  ]
+}
+
+# Lake Pier and Sailboat at (-2.35, 3.20)
+Solid {
+  translation -2.35 3.20 0.0
+  name "lake_pier_and_boat"
+  children [
+    # Wooden pier stretching from south-east shore into water
+    Pose {
+      translation 0.55 -0.55 0.025
+      rotation 0 0 1 -0.7854
+      children [
+        Shape {
+          appearance PBRAppearance {
+            baseColor 0.64 0.44 0.24
+            roughness 0.8
+            metalness 0.0
+          }
+          geometry Box {
+            size 0.85 0.26 0.04
+          }
+        }
+      ]
+    }
+    # Boat hull
+    Pose {
+      translation -0.15 0.10 0.035
+      rotation 0 0 1 0.35
+      children [
+        Shape {
+          appearance PBRAppearance {
+            baseColor 0.94 0.32 0.24
+            roughness 0.4
+            metalness 0.1
+          }
+          geometry Box {
+            size 0.46 0.20 0.07
+          }
+        }
+      ]
+    }
+    # Boat mast
+    Pose {
+      translation -0.12 0.11 0.25
+      children [
+        Shape {
+          appearance PBRAppearance {
+            baseColor 0.85 0.86 0.88
+            roughness 0.4
+            metalness 0.3
+          }
+          geometry Cylinder {
+            height 0.40
+            radius 0.014
+          }
+        }
+      ]
+    }
+    # White sail
+    Pose {
+      translation -0.17 0.09 0.28
+      rotation 0 0 1 0.35
+      children [
+        Shape {
+          appearance PBRAppearance {
+            baseColor 0.98 0.98 0.99
+            roughness 0.6
+            metalness 0.0
+          }
+          geometry Cone {
+            bottomRadius 0.14
+            height 0.34
+          }
+        }
+      ]
+    }
+  ]
+}
+
+# Tire Barrier Stacks around Turns T1, T3, T5, T6
+Solid {
+  translation 3.45 0.60 0.0
+  name "tire_stack_T1_a"
+  children [
+    Pose {
+      translation 0 0 0.055
+      children [
+        Shape {
+          appearance DEF TIRE_RED PBRAppearance { baseColor 0.88 0.14 0.16 roughness 0.6 metalness 0.0 }
+          geometry Cylinder { height 0.11 radius 0.16 }
+        }
+      ]
+    }
+    Pose {
+      translation 0 0 0.165
+      children [
+        Shape {
+          appearance DEF TIRE_WHITE PBRAppearance { baseColor 0.96 0.96 0.97 roughness 0.6 metalness 0.0 }
+          geometry Cylinder { height 0.11 radius 0.16 }
+        }
+      ]
+    }
+    Pose {
+      translation 0 0 0.275
+      children [
+        Shape {
+          appearance USE TIRE_RED
+          geometry Cylinder { height 0.11 radius 0.16 }
+        }
+      ]
+    }
+  ]
 }
 Solid {
-  translation 3 3 1
-  name "obstacle_3"
+  translation 3.55 1.50 0.0
+  name "tire_stack_T1_b"
   children [
-    Shape {
-      appearance PBRAppearance {
-        baseColor 0.2 0.2 0.8
-      }
-      geometry Cylinder {
-        height 1
-        radius 0.5
-      }
+    Pose { translation 0 0 0.055 children [ Shape { appearance USE TIRE_WHITE geometry Cylinder { height 0.11 radius 0.16 } } ] }
+    Pose { translation 0 0 0.165 children [ Shape { appearance USE TIRE_RED geometry Cylinder { height 0.11 radius 0.16 } } ] }
+    Pose { translation 0 0 0.275 children [ Shape { appearance USE TIRE_WHITE geometry Cylinder { height 0.11 radius 0.16 } } ] }
+  ]
+}
+Solid {
+  translation 3.30 2.40 0.0
+  name "tire_stack_T1_c"
+  children [
+    Pose { translation 0 0 0.055 children [ Shape { appearance USE TIRE_RED geometry Cylinder { height 0.11 radius 0.16 } } ] }
+    Pose { translation 0 0 0.165 children [ Shape { appearance USE TIRE_WHITE geometry Cylinder { height 0.11 radius 0.16 } } ] }
+    Pose { translation 0 0 0.275 children [ Shape { appearance USE TIRE_RED geometry Cylinder { height 0.11 radius 0.16 } } ] }
+  ]
+}
+Solid {
+  translation 4.55 6.10 0.0
+  name "tire_stack_T3_a"
+  children [
+    Pose { translation 0 0 0.055 children [ Shape { appearance USE TIRE_RED geometry Cylinder { height 0.11 radius 0.16 } } ] }
+    Pose { translation 0 0 0.165 children [ Shape { appearance USE TIRE_WHITE geometry Cylinder { height 0.11 radius 0.16 } } ] }
+    Pose { translation 0 0 0.275 children [ Shape { appearance USE TIRE_RED geometry Cylinder { height 0.11 radius 0.16 } } ] }
+  ]
+}
+Solid {
+  translation 4.55 7.05 0.0
+  name "tire_stack_T3_b"
+  children [
+    Pose { translation 0 0 0.055 children [ Shape { appearance USE TIRE_WHITE geometry Cylinder { height 0.11 radius 0.16 } } ] }
+    Pose { translation 0 0 0.165 children [ Shape { appearance USE TIRE_RED geometry Cylinder { height 0.11 radius 0.16 } } ] }
+    Pose { translation 0 0 0.275 children [ Shape { appearance USE TIRE_WHITE geometry Cylinder { height 0.11 radius 0.16 } } ] }
+  ]
+}
+Solid {
+  translation 3.75 8.35 0.0
+  name "tire_stack_T3_c"
+  children [
+    Pose { translation 0 0 0.055 children [ Shape { appearance USE TIRE_RED geometry Cylinder { height 0.11 radius 0.16 } } ] }
+    Pose { translation 0 0 0.165 children [ Shape { appearance USE TIRE_WHITE geometry Cylinder { height 0.11 radius 0.16 } } ] }
+    Pose { translation 0 0 0.275 children [ Shape { appearance USE TIRE_RED geometry Cylinder { height 0.11 radius 0.16 } } ] }
+  ]
+}
+Solid {
+  translation -1.20 7.20 0.0
+  name "tire_stack_T5_a"
+  children [
+    Pose { translation 0 0 0.055 children [ Shape { appearance USE TIRE_WHITE geometry Cylinder { height 0.11 radius 0.16 } } ] }
+    Pose { translation 0 0 0.165 children [ Shape { appearance USE TIRE_RED geometry Cylinder { height 0.11 radius 0.16 } } ] }
+    Pose { translation 0 0 0.275 children [ Shape { appearance USE TIRE_WHITE geometry Cylinder { height 0.11 radius 0.16 } } ] }
+  ]
+}
+Solid {
+  translation -5.35 4.20 0.0
+  name "tire_stack_T6_a"
+  children [
+    Pose { translation 0 0 0.055 children [ Shape { appearance USE TIRE_RED geometry Cylinder { height 0.11 radius 0.16 } } ] }
+    Pose { translation 0 0 0.165 children [ Shape { appearance USE TIRE_WHITE geometry Cylinder { height 0.11 radius 0.16 } } ] }
+    Pose { translation 0 0 0.275 children [ Shape { appearance USE TIRE_RED geometry Cylinder { height 0.11 radius 0.16 } } ] }
+  ]
+}
+Solid {
+  translation -5.50 3.10 0.0
+  name "tire_stack_T6_b"
+  children [
+    Pose { translation 0 0 0.055 children [ Shape { appearance USE TIRE_WHITE geometry Cylinder { height 0.11 radius 0.16 } } ] }
+    Pose { translation 0 0 0.165 children [ Shape { appearance USE TIRE_RED geometry Cylinder { height 0.11 radius 0.16 } } ] }
+    Pose { translation 0 0 0.275 children [ Shape { appearance USE TIRE_WHITE geometry Cylinder { height 0.11 radius 0.16 } } ] }
+  ]
+}
+Solid {
+  translation -5.35 2.00 0.0
+  name "tire_stack_T6_c"
+  children [
+    Pose { translation 0 0 0.055 children [ Shape { appearance USE TIRE_RED geometry Cylinder { height 0.11 radius 0.16 } } ] }
+    Pose { translation 0 0 0.165 children [ Shape { appearance USE TIRE_WHITE geometry Cylinder { height 0.11 radius 0.16 } } ] }
+    Pose { translation 0 0 0.275 children [ Shape { appearance USE TIRE_RED geometry Cylinder { height 0.11 radius 0.16 } } ] }
+  ]
+}
+
+# Stylized Pine Trees framing the Racing Park
+Solid {
+  translation 4.80 -1.20 0.0
+  name "pine_tree_SE"
+  children [
+    Pose {
+      translation 0 0 0.25
+      children [
+        Shape {
+          appearance DEF TRUNK_BROWN PBRAppearance { baseColor 0.45 0.28 0.15 roughness 0.9 metalness 0.0 }
+          geometry Cylinder { height 0.50 radius 0.08 }
+        }
+      ]
+    }
+    Pose {
+      translation 0 0 0.72
+      children [
+        Shape {
+          appearance DEF PINE_DARK PBRAppearance { baseColor 0.14 0.48 0.22 roughness 0.8 metalness 0.0 }
+          geometry Cone { bottomRadius 0.42 height 0.68 }
+        }
+      ]
+    }
+    Pose {
+      translation 0 0 1.08
+      children [
+        Shape {
+          appearance DEF PINE_LIGHT PBRAppearance { baseColor 0.20 0.60 0.28 roughness 0.8 metalness 0.0 }
+          geometry Cone { bottomRadius 0.30 height 0.54 }
+        }
+      ]
     }
   ]
-  boundingObject Cylinder {
-    height 1
-    radius 0.5
-  }
-  physics Physics {
-    density 0.1
-  }
+}
+Solid {
+  translation 5.00 3.80 0.0
+  name "pine_tree_E"
+  children [
+    Pose { translation 0 0 0.25 children [ Shape { appearance USE TRUNK_BROWN geometry Cylinder { height 0.50 radius 0.08 } } ] }
+    Pose { translation 0 0 0.72 children [ Shape { appearance USE PINE_DARK geometry Cone { bottomRadius 0.42 height 0.68 } } ] }
+    Pose { translation 0 0 1.08 children [ Shape { appearance USE PINE_LIGHT geometry Cone { bottomRadius 0.30 height 0.54 } } ] }
+  ]
+}
+Solid {
+  translation 5.00 8.80 0.0
+  name "pine_tree_NE"
+  children [
+    Pose { translation 0 0 0.25 children [ Shape { appearance USE TRUNK_BROWN geometry Cylinder { height 0.50 radius 0.08 } } ] }
+    Pose { translation 0 0 0.72 children [ Shape { appearance USE PINE_DARK geometry Cone { bottomRadius 0.42 height 0.68 } } ] }
+    Pose { translation 0 0 1.08 children [ Shape { appearance USE PINE_LIGHT geometry Cone { bottomRadius 0.30 height 0.54 } } ] }
+  ]
+}
+Solid {
+  translation 0.50 9.30 0.0
+  name "pine_tree_N"
+  children [
+    Pose { translation 0 0 0.25 children [ Shape { appearance USE TRUNK_BROWN geometry Cylinder { height 0.50 radius 0.08 } } ] }
+    Pose { translation 0 0 0.72 children [ Shape { appearance USE PINE_DARK geometry Cone { bottomRadius 0.42 height 0.68 } } ] }
+    Pose { translation 0 0 1.08 children [ Shape { appearance USE PINE_LIGHT geometry Cone { bottomRadius 0.30 height 0.54 } } ] }
+  ]
+}
+Solid {
+  translation -4.80 8.20 0.0
+  name "pine_tree_NW"
+  children [
+    Pose { translation 0 0 0.25 children [ Shape { appearance USE TRUNK_BROWN geometry Cylinder { height 0.50 radius 0.08 } } ] }
+    Pose { translation 0 0 0.72 children [ Shape { appearance USE PINE_DARK geometry Cone { bottomRadius 0.42 height 0.68 } } ] }
+    Pose { translation 0 0 1.08 children [ Shape { appearance USE PINE_LIGHT geometry Cone { bottomRadius 0.30 height 0.54 } } ] }
+  ]
+}
+Solid {
+  translation -6.20 5.50 0.0
+  name "pine_tree_W"
+  children [
+    Pose { translation 0 0 0.25 children [ Shape { appearance USE TRUNK_BROWN geometry Cylinder { height 0.50 radius 0.08 } } ] }
+    Pose { translation 0 0 0.72 children [ Shape { appearance USE PINE_DARK geometry Cone { bottomRadius 0.42 height 0.68 } } ] }
+    Pose { translation 0 0 1.08 children [ Shape { appearance USE PINE_LIGHT geometry Cone { bottomRadius 0.30 height 0.54 } } ] }
+  ]
+}
+Solid {
+  translation -5.20 -1.20 0.0
+  name "pine_tree_SW"
+  children [
+    Pose { translation 0 0 0.25 children [ Shape { appearance USE TRUNK_BROWN geometry Cylinder { height 0.50 radius 0.08 } } ] }
+    Pose { translation 0 0 0.72 children [ Shape { appearance USE PINE_DARK geometry Cone { bottomRadius 0.42 height 0.68 } } ] }
+    Pose { translation 0 0 1.08 children [ Shape { appearance USE PINE_LIGHT geometry Cone { bottomRadius 0.30 height 0.54 } } ] }
+  ]
+}
+Solid {
+  translation 2.40 -1.60 0.0
+  name "pine_tree_S"
+  children [
+    Pose { translation 0 0 0.25 children [ Shape { appearance USE TRUNK_BROWN geometry Cylinder { height 0.50 radius 0.08 } } ] }
+    Pose { translation 0 0 0.72 children [ Shape { appearance USE PINE_DARK geometry Cone { bottomRadius 0.42 height 0.68 } } ] }
+    Pose { translation 0 0 1.08 children [ Shape { appearance USE PINE_LIGHT geometry Cone { bottomRadius 0.30 height 0.54 } } ] }
+  ]
 }

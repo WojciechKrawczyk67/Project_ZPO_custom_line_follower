@@ -3,6 +3,7 @@ import xacro
 from ament_index_python.packages import get_package_share_directory
 from launch import LaunchDescription
 from launch.actions import EmitEvent, RegisterEventHandler
+from launch.conditions import IfCondition
 from launch.event_handlers import OnProcessExit
 from launch.events import Shutdown
 from launch.substitutions import LaunchConfiguration
@@ -85,6 +86,13 @@ def generate_launch_description():
         ],
     )
 
+    line_follower_node = Node(
+        package='robot_brain',
+        executable='line_follower_node',
+        output='screen',
+        condition=IfCondition(LaunchConfiguration('line_follower', default='true')),
+    )
+
     return LaunchDescription([
         webots,
         supervisor,
@@ -94,6 +102,12 @@ def generate_launch_description():
         WaitForControllerConnection(
             target_driver=webots_driver,
             nodes_to_start=[controllers_spawner],
+        ),
+        RegisterEventHandler(
+            OnProcessExit(
+                target_action=controllers_spawner,
+                on_exit=[line_follower_node],
+            )
         ),
         RegisterEventHandler(
             OnProcessExit(
