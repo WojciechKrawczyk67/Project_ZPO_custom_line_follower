@@ -32,12 +32,15 @@ if(BUILD_TESTING)
     add_executable(test_robot_core
         tests/test_pid.cpp
         tests/test_detector.cpp
+        tests/test_brain.cpp
     )
 
     target_link_libraries(test_robot_core PRIVATE
         robot_core
         GTest::gtest
+        GTest::gmock
         GTest::gtest_main
     )
     gtest_discover_tests(test_robot_core)
 endif()
+

@@ -16,7 +16,8 @@ jobs:
       - name: Instalacja zaleznosci core
         run: |
           sudo apt-get update
-          sudo apt-get install -y cmake libgtest-dev libopencv-dev
+          sudo apt-get install -y cmake libgtest-dev libgmock-dev libopencv-dev
+
 
 
       - name: Budowanie core
