@@ -17,6 +17,7 @@ LineFollowerBrain::LineFollowerBrain(std::unique_ptr<ILineDetector> detector,
   }
   detector_ = std::move(detector);
   controller_ = std::move(controller);
+  config_ = config;
 }
 
 RobotCommand LineFollowerBrain::step(const cv::Mat& frame, double dt){
@@ -40,16 +41,16 @@ RobotCommand LineFollowerBrain::step(const cv::Mat& frame, double dt){
   double steering_angle = std::clamp(raw_steer,-config_.max_steering_angle, config_.max_steering_angle);
   state_ = RobotState::FOLLOWING;
   return {config_.cruise_speed, steering_angle, state_};
-};
+}
 
 RobotState LineFollowerBrain::state() const noexcept{
   return state_;
-};
+}
 
 void LineFollowerBrain::reset(){
-  controller_.reset();
+  controller_->reset();
   state_ = RobotState::STOPPED;
-};
+}
 
       
   

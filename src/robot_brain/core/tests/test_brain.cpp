@@ -148,12 +148,15 @@ TEST(LineFollowerBrainTest, ClampsSteeringAngleToMaxLimit) {
 
     const RobotCommand cmd_high = brain.step(cv::Mat{}, 0.05);
     EXPECT_EQ(cmd_high.state, RobotState::FOLLOWING);
+    EXPECT_NEAR(cmd_high.linear_velocity, 0.4, kTol);
     EXPECT_NEAR(cmd_high.steering_angle, 0.6, kTol);
 
     const RobotCommand cmd_low = brain.step(cv::Mat{}, 0.05);
     EXPECT_EQ(cmd_low.state, RobotState::FOLLOWING);
+    EXPECT_NEAR(cmd_low.linear_velocity, 0.4, kTol);
     EXPECT_NEAR(cmd_low.steering_angle, -0.6, kTol);
 }
+
 
 TEST(LineFollowerBrainTest, StopsAndResetsControllerWhenLineLost) {
     auto detector = std::make_unique<MockLineDetector>();
@@ -224,6 +227,40 @@ TEST(LineFollowerBrainTest, CreateBrainFacadeIntegratesRealComponents) {
     EXPECT_GT(follow_cmd.steering_angle, 0.0);
     EXPECT_LE(follow_cmd.steering_angle, 0.6);
 }
+
+TEST(LineFollowerBrainTest, ResetResetsControllerWithoutDestroyingIt) {
+    auto detector = std::make_unique<MockLineDetector>();
+    auto controller = std::make_unique<MockSteeringController>();
+    auto* det_ptr = detector.get();
+    auto* ctrl_ptr = controller.get();
+
+    BrainConfig cfg{};
+    cfg.cruise_speed = 0.4;
+    cfg.max_steering_angle = 0.6;
+
+    LineFollowerBrain brain(std::move(detector), std::move(controller), cfg);
+
+    EXPECT_CALL(*det_ptr, detect(_))
+        .WillOnce(Return(LineObservation{true, 0.2}))
+        .WillOnce(Return(LineObservation{true, 0.3}));
+    EXPECT_CALL(*ctrl_ptr, compute(DoubleNear(0.2, kTol), DoubleNear(0.05, kTol)))
+        .WillOnce(Return(0.15));
+    EXPECT_CALL(*ctrl_ptr, reset()).Times(1);
+    EXPECT_CALL(*ctrl_ptr, compute(DoubleNear(0.3, kTol), DoubleNear(0.05, kTol)))
+        .WillOnce(Return(0.25));
+
+    const RobotCommand first_cmd = brain.step(cv::Mat{}, 0.05);
+    EXPECT_EQ(first_cmd.state, RobotState::FOLLOWING);
+
+    brain.reset();
+    EXPECT_EQ(brain.state(), RobotState::STOPPED);
+
+    const RobotCommand after_reset_cmd = brain.step(cv::Mat{}, 0.05);
+    EXPECT_EQ(after_reset_cmd.state, RobotState::FOLLOWING);
+    EXPECT_NEAR(after_reset_cmd.linear_velocity, 0.4, kTol);
+    EXPECT_NEAR(after_reset_cmd.steering_angle, 0.25, kTol);
+}
+
 
 }  // namespace
 }  // namespace robot_core
