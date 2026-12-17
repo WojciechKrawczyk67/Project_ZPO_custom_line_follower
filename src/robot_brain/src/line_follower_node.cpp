@@ -18,6 +18,40 @@ class LineFollowerNode : public rclcpp::Node{
   rclcpp::Time last_stamp_{0, 0, RCL_ROS_TIME};
   bool has_last_stamp_{false};
 
+  void onImage(const sensor_msgs::msg::Image::ConstSharedPtr& msg) {
+    rclcpp::Time current_stamp(msg->header.stamp);
+    if (current_stamp.nanoseconds() == 0) {
+        current_stamp = this->now();
+    }
+
+    if (!has_last_stamp_) {
+        last_stamp_ = current_stamp;
+        has_last_stamp_ = true;
+        return;
+    }
+
+    const double dt = (current_stamp - last_stamp_).seconds();
+    last_stamp_ = current_stamp;
+
+    cv_bridge::CvImageConstPtr cv_ptr;
+    try {
+        cv_ptr = cv_bridge::toCvShare(msg, "bgr8");
+    } catch (const cv_bridge::Exception& e) {
+        RCLCPP_ERROR(this->get_logger(), "Blad konwersji obrazu cv_bridge: %s", e.what());
+        return;
+    }
+
+    const robot_core::RobotCommand cmd = brain_->step(cv_ptr->image, dt);
+
+    geometry_msgs::msg::TwistStamped out;
+    out.header.stamp = this->now();
+    out.header.frame_id = "base_link";
+    out.twist.linear.x = cmd.linear_velocity;
+    out.twist.angular.z = (cmd.linear_velocity / wheelbase_) * std::tan(cmd.steering_angle);
+
+    cmd_pub_->publish(out);
+  }
+
   public:
   LineFollowerNode() : Node("line_follower_node") {
     const auto camera_topic =
@@ -61,39 +95,7 @@ class LineFollowerNode : public rclcpp::Node{
         cmd_vel_topic.c_str());
   }
 
-  void onImage(const sensor_msgs::msg::Image::ConstSharedPtr& msg) {
-    rclcpp::Time current_stamp(msg->header.stamp);
-    if (current_stamp.nanoseconds() == 0) {
-        current_stamp = this->now();
-    }
-
-    if (!has_last_stamp_) {
-        last_stamp_ = current_stamp;
-        has_last_stamp_ = true;
-        return;
-    }
-
-    const double dt = (current_stamp - last_stamp_).seconds();
-    last_stamp_ = current_stamp;
-
-    cv_bridge::CvImageConstPtr cv_ptr;
-    try {
-        cv_ptr = cv_bridge::toCvShare(msg, "bgr8");
-    } catch (const cv_bridge::Exception& e) {
-        RCLCPP_ERROR(this->get_logger(), "Blad konwersji obrazu cv_bridge: %s", e.what());
-        return;
-    }
-
-    const robot_core::RobotCommand cmd = brain_->step(cv_ptr->image, dt);
-
-    geometry_msgs::msg::TwistStamped out;
-    out.header.stamp = this->now();
-    out.header.frame_id = "base_link";
-    out.twist.linear.x = cmd.linear_velocity;
-    out.twist.angular.z = (cmd.linear_velocity / wheelbase_) * std::tan(cmd.steering_angle);
-
-    cmd_pub_->publish(out);
-  }
+  
 
 
 

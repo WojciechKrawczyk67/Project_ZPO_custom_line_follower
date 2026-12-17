@@ -3,7 +3,7 @@ name: Release Pipeline
 on:
   push:
     tags:
-      - 'v*'
+      - 'v[0-9]+.[0-9]+.[0-9]+'
 
 permissions:
   contents: write
@@ -11,18 +11,51 @@ permissions:
 jobs:
   build_and_release:
     runs-on: ubuntu-24.04
+    container:
+      image: ros:jazzy-ros-base
     steps:
       - name: Pobranie kodu repozytorium
         uses: actions/checkout@v4
 
-      - name: Symulacja pakowania programu
+      - name: Instalacja zaleznosci budowania i testow
+        env:
+          DEBIAN_FRONTEND: noninteractive
         run: |
-          echo "Symulacja colcon build..."
-          mkdir -p install
-          echo "Tutaj beda skompilowane pliki ROS 2" > install/dummy_executable.txt
-          zip -r paczka_z_kodem.zip install/
+          apt-get update
+          apt-get install -y \
+            build-essential \
+            cmake \
+            libgtest-dev \
+            libgmock-dev \
+            libopencv-dev \
+            python3-colcon-common-extensions \
+            ros-jazzy-cv-bridge \
+            ros-jazzy-geometry-msgs \
+            ros-jazzy-sensor-msgs \
+            ros-jazzy-xacro
 
-      - name: Utworzenie GitHub Release i podpiecie paczki
+      - name: Budowanie i testy jednostkowe core
+        run: |
+          cmake -S src/robot_brain/core -B /tmp/build_core -DCMAKE_BUILD_TYPE=Release
+          cmake --build /tmp/build_core
+          ctest --test-dir /tmp/build_core --output-on-failure
+
+      - name: Budowanie pakietow ROS 2
+        shell: bash
+        run: |
+          source /opt/ros/jazzy/setup.bash
+          colcon build --cmake-args -DCMAKE_BUILD_TYPE=Release -DBUILD_TESTING=OFF
+
+      - name: Pakowanie wydania
+        run: |
+          PKG_DIR="custom_line_follower_${GITHUB_REF_NAME}"
+          mkdir -p "${PKG_DIR}"
+          cp -r install "${PKG_DIR}/install"
+          cp README.md "${PKG_DIR}/"
+          tar -czf "${PKG_DIR}.tar.gz" "${PKG_DIR}"
+
+      - name: Utworzenie GitHub Release
         uses: softprops/action-gh-release@v2
         with:
-          files: paczka_z_kodem.zip
+          files: custom_line_follower_${{ github.ref_name }}.tar.gz
+          generate_release_notes: true

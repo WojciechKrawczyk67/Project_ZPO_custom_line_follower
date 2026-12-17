@@ -3,6 +3,7 @@ build/
 install/
 log/
 .colcon/
+build_core/
 
 # C++ / CMake / Narzędzia analizy
 compile_commands.json
